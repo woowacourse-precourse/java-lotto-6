@@ -1,8 +1,11 @@
 package lotto;
 
+import lotto.controller.LottoMakingController;
+import lotto.domain.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.NoSuchFileException;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -15,6 +18,13 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("로또 번호의 개수가 5개 미만이면 예외가 발생한다.")
+    @Test
+    void createLottoByUnderSize() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
     @DisplayName("로또 번호에 중복된 숫자가 있으면 예외가 발생한다.")
     @Test
     void createLottoByDuplicatedNumber() {
@@ -24,4 +34,10 @@ class LottoTest {
     }
 
     // 아래에 추가 테스트 작성 가능
+    @DisplayName("로또 번호가 1에서 45 범위가 아니면 예외가 발생한다.")
+    @Test
+    void createLottoByOneToFourtyFiveNumber() {
+        assertThatThrownBy(() -> new Lotto(List.of(1,2,3,4,5,66)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LottoGenerator {
-    public Lottos generate(int count){
+    public Lottos generate(long count){
         List<Lotto> lottos = new ArrayList<>();
         for(int i=0;i<count;i++){
             List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);

@@ -2,7 +2,8 @@ package lotto.support.parser;
 
 public final class PurchaseAmountParser {
 
-    private PurchaseAmountParser(){}
+    private PurchaseAmountParser() {
+    }
 
     public static int parse(String input) {
         validateNotNull(input);
@@ -12,7 +13,7 @@ public final class PurchaseAmountParser {
 
         int amount;
         try {
-            amount= Integer.parseInt(trimmed);
+            amount = Integer.parseInt(trimmed);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 숫자 형식이 아닙니다.");
         }
@@ -25,13 +26,13 @@ public final class PurchaseAmountParser {
     }
 
     private static void validateNegative(int amount) {
-        if(amount <0){
+        if (amount < 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 음수일 수 없습니다.");
         }
     }
 
     private static void validateThousand(int amount) {
-        if(amount %1000 != 0){
+        if (amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입금액은 1,000단위로 입력해주세요.");
         }
     }

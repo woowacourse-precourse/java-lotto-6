@@ -15,14 +15,14 @@ public final class InputView {
         return PurchaseAmountParser.parse(input);
     }
 
-    public List<Integer> readWinningNumbers(){
+    public List<Integer> readWinningNumbers() {
         System.out.println();
         System.out.println("당첨 번호를 입력해 주세요.");
         String input = Console.readLine();
         return WinningNumberParser.parse(input);
     }
 
-    public int readBonusNumber(){
+    public int readBonusNumber() {
         System.out.println();
         System.out.println("보너스 번호를 입력해 주세요.");
         String input = Console.readLine();

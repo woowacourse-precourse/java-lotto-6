@@ -2,7 +2,8 @@ package lotto.support.parser;
 
 public final class BonusNumberParser {
 
-    private BonusNumberParser(){}
+    private BonusNumberParser() {
+    }
 
     public static int parse(String input) {
         validateNotNull(input);
@@ -16,12 +17,11 @@ public final class BonusNumberParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 숫자 형식이 아닙니다.");
         }
-        if(bonus<1||bonus>45){
+        if (bonus < 1 || bonus > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 숫자는 1에서 45 사이여야 합니다.");
         }
         return bonus;
     }
-
 
 
     private static void validateNotNull(String input) {
@@ -35,9 +35,6 @@ public final class BonusNumberParser {
             throw new IllegalArgumentException("[ERROR] 입력은 빈 값일 수 없습니다.");
         }
     }
-
-
-
 
 
 }

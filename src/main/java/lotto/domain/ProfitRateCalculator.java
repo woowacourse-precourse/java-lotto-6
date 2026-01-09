@@ -5,12 +5,12 @@ import java.math.RoundingMode;
 import java.util.Map;
 
 public class ProfitRateCalculator {
-    public String calculate(Map<Rank,Integer> ranks, long purchaseAmount){
+    public String calculate(Map<Rank, Integer> ranks, long purchaseAmount) {
         long totalPrize = 0;
-        for(Rank rank:ranks.keySet()){
-            totalPrize += (long)ranks.get(rank) * rank.getPrize();
+        for (Rank rank : ranks.keySet()) {
+            totalPrize += (long) ranks.get(rank) * rank.getPrize();
         }
-        if(purchaseAmount==0){
+        if (purchaseAmount == 0) {
             return "0.0%";
         }
 

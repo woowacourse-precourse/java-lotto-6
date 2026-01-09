@@ -5,14 +5,15 @@ import java.util.List;
 public class Lottos {
     public List<Lotto> lottos;
 
-    public Lottos(List<Lotto> lottos){
-        this.lottos=lottos;
+    public Lottos(List<Lotto> lottos) {
+        this.lottos = lottos;
     }
 
-    public List<Lotto> getLottos(){
+    public List<Lotto> getLottos() {
         return lottos;
     }
-    public int size(){
+
+    public int size() {
         return lottos.size();
     }
 

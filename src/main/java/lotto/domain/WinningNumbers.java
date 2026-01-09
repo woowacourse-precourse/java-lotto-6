@@ -11,10 +11,11 @@ public class WinningNumbers {
         this.bonusNum = bonusNum;
     }
 
-    public List<Integer> getNumbers(){
+    public List<Integer> getNumbers() {
         return numbers;
     }
-    public int getBonusNum(){
+
+    public int getBonusNum() {
         return bonusNum;
     }
 

@@ -23,37 +23,37 @@ public class MainController {
         List<Integer> winning = readWinningNumbersWithRetry();
         int bonusNumber = readBonusNumberWithRetry();
         WinningNumbers winningNumbers = new WinningNumbers(winning, bonusNumber);
-        Map<Rank,Integer> ranks = winCountCalculator.calculate(lottos,winningNumbers);
+        Map<Rank, Integer> ranks = winCountCalculator.calculate(lottos, winningNumbers);
         outputView.printWinningDetails(ranks);
-        String profitRate = profitRateCalculator.calculate(ranks,purchaseAmount);
+        String profitRate = profitRateCalculator.calculate(ranks, purchaseAmount);
         outputView.printProfitRate(profitRate);
     }
 
-    private int readPurchaseAmountWithRetry(){
-        while(true){
-            try{
+    private int readPurchaseAmountWithRetry() {
+        while (true) {
+            try {
                 return inputView.readPurchaseAmount();
-            }catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
     }
 
-    private List<Integer> readWinningNumbersWithRetry(){
-        while(true){
-            try{
+    private List<Integer> readWinningNumbersWithRetry() {
+        while (true) {
+            try {
                 return inputView.readWinningNumbers();
-            }catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
     }
 
-    private int readBonusNumberWithRetry(){
-        while(true){
-            try{
+    private int readBonusNumberWithRetry() {
+        while (true) {
+            try {
                 return inputView.readBonusNumber();
-            }catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }

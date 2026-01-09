@@ -1,6 +1,7 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.support.parser.BonusNumberParser;
 import lotto.support.parser.PurchaseAmountParser;
 import lotto.support.parser.WinningNumberParser;
 
@@ -18,6 +19,12 @@ public final class InputView {
         System.out.println("당첨 번호를 입력해 주세요.");
         String input = Console.readLine();
         return WinningNumberParser.parse(input);
+    }
+
+    public int readBonusNumber(){
+        System.out.println("보너스 번호를 입력해 주세요.");
+        String input = Console.readLine();
+        return BonusNumberParser.parse(input);
     }
 
 }

@@ -14,6 +14,8 @@ public class MainController {
     public void run() {
         int purchaseAmount = readPurchaseAmountWithRetry();
         List<Integer> winningNumbers = readWinningNumbersWithRetry();
+        int bonusNumber = readBonusNumberWithRetry();
+
 
     }
 
@@ -31,6 +33,16 @@ public class MainController {
         while(true){
             try{
                 return inputView.readWinningNumbers();
+            }catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private int readBonusNumberWithRetry(){
+        while(true){
+            try{
+                return inputView.readBonusNumber();
             }catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
             }

@@ -17,6 +17,29 @@ public final class WinningNumberParser {
 
         String[] tokens = trimmed.split(",");
 
+        List<Integer> result = getIntegers(tokens);
+
+        validateSize(result);
+
+        validateDuplicate(result);
+
+        return result;
+    }
+
+    private static void validateDuplicate(List<Integer> result) {
+        Set<Integer> set = new HashSet<>(result);
+        if(set.size()!= result.size()){
+            throw new IllegalArgumentException("[ERROR] 당첨번호에 중복되는 숫자가 있습니다.");
+        }
+    }
+
+    private static void validateSize(List<Integer> result) {
+        if(result.size()!=6){
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        }
+    }
+
+    private static List<Integer> getIntegers(String[] tokens) {
         List<Integer> result = new ArrayList<>();
         for (String token : tokens) {
             String value = token.trim();
@@ -35,14 +58,6 @@ public final class WinningNumberParser {
             }
             result.add(number);
         }
-        if(result.size()!=6){
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
-        }
-        Set<Integer> set = new HashSet<>(result);
-        if(set.size()!=result.size()){
-            throw new IllegalArgumentException("[ERROR] 당첨번호에 중복되는 숫자가 있습니다.");
-        }
-
         return result;
     }
 

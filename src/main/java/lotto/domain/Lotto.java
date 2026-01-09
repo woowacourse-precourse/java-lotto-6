@@ -28,7 +28,6 @@ public class Lotto {
         if(set.size()!=numbers.size()){
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없다.");
         }
-
     }
 
 
@@ -42,5 +41,4 @@ public class Lotto {
         return numbers;
     }
 
-    // TODO: 추가 기능 구현
 }

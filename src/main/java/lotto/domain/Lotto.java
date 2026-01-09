@@ -7,7 +7,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = toSortedUnmodifiable(numbers);
     }
 
     private void validate(List<Integer> numbers) {
@@ -31,10 +31,15 @@ public class Lotto {
 
     }
 
+
     private List<Integer> toSortedUnmodifiable(List<Integer> numbers){
         List<Integer> copy = new ArrayList<>(numbers);
         Collections.sort(copy);
         return Collections.unmodifiableList(copy);
+    }
+
+    public List<Integer> getNumbers(){
+        return numbers;
     }
 
     // TODO: 추가 기능 구현

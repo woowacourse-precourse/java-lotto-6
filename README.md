@@ -70,6 +70,7 @@ Console을 이용하여 로또 생성기를 구현한다.
 - [ ] Rank(Enum) 구현
 - [ ] WinningNumbers 도메인 구현
 - [ ] 로또 생성 기능 구현
+- [ ] WinCountCalculator 구현(로또 당첨 횟수 계산)
 - [ ] 로또 당첨 내역 기능 구현
 
 ### 3) 예외 및 주의사항 체크

@@ -20,5 +20,23 @@
 - [ ] 각 등수와 일치한 갯수를 출력한다
 - [ ] 수익률을 출력한다.
 
+## 책임 분리
+
+- view
+  - `Reader` : 입력이 필요할때, 각 타입에 맞는지 검증 하고 변환, 반환한다
+
+- domain
+  - `PurchaseAmount` : 규격에 맞는 금액인지 검증 및 금액에 대한 책임
+  - `LottoNumber` : 숫자 범위에 대한 검증
+  - `Lotto` : 로또 번호 중복 여부 책임, 숫자 중복 검증
+  - `Lottos` : 구매한 로또 번호들을 저장, 당첨 번호와 비교하여 결과 저장
+  - `LottoResult` : 당첨된 등수와 갯수 저장, 수익률 계산
+  - `WinningLotto` : 당첨 번호 및 보너스 번호 책임
+  - `Rank` : 로또 결과 기준 및 당첨금 저장
+
+- exception
+  - `LottoException` : 로또 에러 클래스
+  - `LottoErrorMessage` : 로또에서 에러 발생시 출력될 메시지
 
 
+  

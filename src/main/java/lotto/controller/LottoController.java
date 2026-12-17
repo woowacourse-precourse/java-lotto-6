@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import lotto.domain.PurchaseAmount;
 import lotto.exception.handler.RetryHandler;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -12,4 +13,6 @@ public class LottoController {
 
     public void run() {
     }
+
+
 }

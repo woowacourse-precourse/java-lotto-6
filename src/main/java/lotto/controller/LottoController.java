@@ -12,6 +12,12 @@ public class LottoController {
     RetryHandler handler = new RetryHandler();
 
     public void run() {
+        PurchaseAmount amount = ReadPurchaseAmount();
+    }
+
+    private PurchaseAmount ReadPurchaseAmount() {
+
+            return new PurchaseAmount(inputView.readAmount());
     }
 
 

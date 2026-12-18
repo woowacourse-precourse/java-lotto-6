@@ -8,7 +8,13 @@ public class Lottos {
     private final List<Lotto> lottos;
 
     public Lottos(PurchaseAmount amount) {
-        this.lottos = new ArrayList<>();
+        List<Lotto> lottos = new ArrayList<>();
+
+        for(int i=0;i<amount.purchasableCount();i++){
+            lottos.add(new Lotto(LottoNumbersGenerator.generateLottoNumber()));
+        }
+
+        this.lottos = lottos;
     }
 
     public List<Lotto> getLottos() {

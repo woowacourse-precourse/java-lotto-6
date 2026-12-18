@@ -33,6 +33,7 @@
   - `LottoResult` : 당첨된 등수와 갯수 저장, 수익률 계산
   - `WinningLotto` : 당첨 번호 및 보너스 번호 책임
   - `Rank` : 로또 결과 기준 및 당첨금 저장
+  - `LottoNumbersGenerator` : 로또 번호 6개 랜덤 생성 책임
 
 - exception
   - `LottoException` : 로또 에러 클래스

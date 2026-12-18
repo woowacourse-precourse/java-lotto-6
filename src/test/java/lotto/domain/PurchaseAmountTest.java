@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.exception.LottoException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatCode;
@@ -18,6 +19,6 @@ class PurchaseAmountTest {
     @Test
     void 금액이_1000_단위로_나눠지지_않는다면_예외(){
         assertThatThrownBy(()-> new PurchaseAmount(500))
-                .isInstanceOf(IllegalArgumentException);
+                .isInstanceOf(LottoException.class);
     }
 }

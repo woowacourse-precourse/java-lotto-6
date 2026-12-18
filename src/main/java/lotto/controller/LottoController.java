@@ -12,7 +12,7 @@ public class LottoController {
     RetryHandler handler = new RetryHandler();
 
     public void run() {
-        PurchaseAmount amount = ReadPurchaseAmount();
+        PurchaseAmount amount = handler.getOrRetry(this::ReadPurchaseAmount);
     }
 
     private PurchaseAmount ReadPurchaseAmount() {

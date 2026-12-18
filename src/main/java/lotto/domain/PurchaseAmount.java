@@ -20,4 +20,8 @@ public class PurchaseAmount {
         }
 
     }
+
+    public int purchasableCount(){
+        return amount/LOTTO_PRICE;
+    }
 }

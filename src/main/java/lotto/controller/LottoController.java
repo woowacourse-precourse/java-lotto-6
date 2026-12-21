@@ -1,11 +1,15 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.domain.LottoNumbersGenerator;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.exception.handler.RetryHandler;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LottoController {
 
@@ -19,9 +23,15 @@ public class LottoController {
     }
 
     private Lottos IssueLottos(PurchaseAmount amount) {
-        Lottos lottos = new Lottos(amount);
+
+        List<Lotto> lottos = new ArrayList<>();
+
+        for(int i=0;i<amount.purchasableCount();i++){
+            lottos.add(new Lotto(LottoNumbersGenerator.generateLottoNumber()));
+        }
+
         outputView.printLottos(lottos);
-        return lottos;
+        return new Lottos(lottos);
     }
 
     private PurchaseAmount ReadPurchaseAmount() {

@@ -7,13 +7,7 @@ public class Lottos {
 
     private final List<Lotto> lottos;
 
-    public Lottos(PurchaseAmount amount) {
-        List<Lotto> lottos = new ArrayList<>();
-
-        for(int i=0;i<amount.purchasableCount();i++){
-            lottos.add(new Lotto(LottoNumbersGenerator.generateLottoNumber()));
-        }
-
+    public Lottos(List<Lotto> lottos) {
         this.lottos = lottos;
     }
 
@@ -21,7 +15,4 @@ public class Lottos {
         return List.copyOf(lottos);
     }
 
-    public int getLottosCount() {
-        return lottos.size();
-    }
 }

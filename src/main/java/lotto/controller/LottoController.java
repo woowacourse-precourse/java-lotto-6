@@ -22,8 +22,8 @@ public class LottoController {
     RetryHandler handler = new RetryHandler();
 
     public void run() {
-        PurchaseAmount amount = handler.getOrRetry(this::ReadPurchaseAmount);
-        Lottos lottos = IssueLottos(amount);
+        PurchaseAmount amount = handler.getOrRetry(this::readPurchaseAmount);
+        Lottos lottos = issueLottos(amount);
         WinningLotto winningLotto = getWinningLotto();
         LottoResult lottoResult = getResult(lottos,winningLotto);
         outputView.printResult(lottoResult);
@@ -38,12 +38,12 @@ public class LottoController {
     private WinningLotto getWinningLotto() {
         Lotto lotto = handler.getOrRetry(() -> new Lotto(inputView.readWinningLotto()));
         return handler.getOrRetry(() -> {
-            LottoNumber BonusNumber = new LottoNumber(inputView.readBonusNumber());
-            return new WinningLotto(lotto,BonusNumber);
+            LottoNumber bonusNumber = new LottoNumber(inputView.readBonusNumber());
+            return new WinningLotto(lotto, bonusNumber);
         });
     }
 
-    private Lottos IssueLottos(PurchaseAmount amount) {
+    private Lottos issueLottos(PurchaseAmount amount) {
 
         List<Lotto> lottos = new ArrayList<>();
 
@@ -55,7 +55,7 @@ public class LottoController {
         return new Lottos(lottos);
     }
 
-    private PurchaseAmount ReadPurchaseAmount() {
+    private PurchaseAmount readPurchaseAmount() {
             return new PurchaseAmount(inputView.readAmount());
     }
 

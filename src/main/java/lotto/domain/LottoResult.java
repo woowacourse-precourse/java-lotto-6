@@ -11,11 +11,11 @@ public class LottoResult {
     private final Map<Rank, Integer> results = new EnumMap<>(Rank.class);
 
 
-    public LottoResult(List<Rank> LottoResult) {
+    public LottoResult(List<Rank> lottoResult) {
         Arrays.stream(Rank.values())
                 .filter(rank -> Rank.NONE != rank)
                 .forEach(rank -> results.put(rank,0));
-        LottoResult.forEach(this::add);
+        lottoResult.forEach(this::add);
 
     }
 

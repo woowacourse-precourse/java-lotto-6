@@ -17,6 +17,13 @@ public class Lotto {
     private void validate(List<Integer> numbers) {
         validateDuplicate(numbers);
         validateNumbersCount(numbers);
+        validateNumberRage(numbers);
+    }
+
+    private void validateNumberRage(List<Integer> numbers) {
+        for (Integer number : numbers) {
+            LottoNumber.validateNumberRange(number);
+        }
     }
 
     private void validateDuplicate(List<Integer> numbers) {

@@ -15,7 +15,7 @@ public class LottoNumber {
         this.number = number;
     }
 
-    private void validateNumberRange(int number) {
+    public static void validateNumberRange(int number) {
         if(number<MINIMUM || number>MAXIMUM){
             throw new LottoException(LottoErrorMessage.INVALID_NUMBER_RANGE);
         }

@@ -15,9 +15,13 @@ public class PurchaseAmount {
 
     private void validPurchaseFormat(int amount) {
 
+        if(amount<=0){
+            throw new LottoException(LottoErrorMessage.INVALID_PURCHASE_POSITIVE);
+        }
         if(amount%LOTTO_PRICE != 0 ){
             throw new LottoException(LottoErrorMessage.INVALID_PURCHASE_FORMAT);
         }
+
 
     }
 

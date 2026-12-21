@@ -12,24 +12,24 @@ import java.util.stream.Collectors;
 public class OutputView {
     private final Printer printer = new Printer();
 
+    public void newLine() {
+        printer.printMessage("");
+    }
+
     public void printException(LottoException e) {
         printer.printMessage(e.getMessage());
     }
 
     public void printLottos(List<Lotto> lottos) {
-
         printer.printMessageUsingFormat(
                 OutputMessage.PRINT_LOTTOS_COUNT.getMessage(),
                 lottos.size()
         );
 
-        //리스트에서 하나씩 가져오기
-        //가져오고 나서 번호 하나싞 뽑기
-        //뽑고 묶어서 출력하기
         lottos.stream()
                 .map(this::getLottoString)
                 .forEach(lottoString -> printer.printMessageUsingFormat("[%s]",lottoString));
-
+        newLine();
     }
 
     private String getLottoString(Lotto lotto) {
@@ -41,9 +41,14 @@ public class OutputView {
 
     public void printResult(LottoResult lottoResult) {
         printer.printMessage(OutputMessage.PRINT_RESULT_MESSAGE);
+
         for(Rank rank : lottoResult.getResults().keySet()){
+            OutputMessage message = OutputMessage.PRINT_RESULT_LOTTO;
+            if (rank.isBonusRequired()) {
+                message = OutputMessage.PRINT_RESULT_BONUS_LOTTO;
+            }
             printer.printMessageUsingFormat(
-                    OutputMessage.PRINT_RESULT_LOTTO.getMessage(),
+                    message.getMessage(),
                     rank.getMatchCount(),
                     rank.getPrize(),
                     lottoResult.getResults().get(rank));

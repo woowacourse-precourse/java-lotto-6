@@ -56,7 +56,6 @@ public class LottoController {
     }
 
     private PurchaseAmount ReadPurchaseAmount() {
-
             return new PurchaseAmount(inputView.readAmount());
     }
 

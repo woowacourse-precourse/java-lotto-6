@@ -16,6 +16,8 @@ public class RetryHandler {
                 return supplier.get();
             } catch (LottoException e){
                 outputView.printException(e);
+            } finally {
+                outputView.newLine();
             }
         }
 

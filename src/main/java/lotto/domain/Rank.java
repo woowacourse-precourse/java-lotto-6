@@ -41,4 +41,8 @@ public enum Rank {
     public int getPrize() {
         return prize;
     }
+
+    public boolean isBonusRequired() {
+        return this == SECOND;
+    }
 }

@@ -23,11 +23,21 @@ public class LottoController {
 
     public void run() {
         PurchaseAmount amount = handler.getOrRetry(this::readPurchaseAmount);
-        Lottos lottos = issueLottos(amount);
+        Lottos lottos = buyLottos(amount);
         WinningLotto winningLotto = getWinningLotto();
         LottoResult lottoResult = getResult(lottos,winningLotto);
+        showResult(lottoResult, amount);
+    }
+
+    private void showResult(LottoResult lottoResult, PurchaseAmount amount) {
         outputView.printResult(lottoResult);
         outputView.printProfitRate(lottoResult.getProfitRate(amount));
+    }
+
+    private Lottos buyLottos(PurchaseAmount amount) {
+        Lottos lottos = issueLottos(amount);
+        outputView.printLottos(lottos.getLottos());
+        return lottos;
     }
 
     private LottoResult getResult(Lottos lottos, WinningLotto winningLotto) {
@@ -51,7 +61,6 @@ public class LottoController {
             lottos.add(new Lotto(LottoNumbersGenerator.generateLottoNumber()));
         }
 
-        outputView.printLottos(lottos);
         return new Lottos(lottos);
     }
 

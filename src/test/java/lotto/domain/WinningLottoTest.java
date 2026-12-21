@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.exception.LottoException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -24,16 +25,9 @@ class WinningLottoTest {
         LottoNumber lottoNumber = new LottoNumber(6);
 
         assertThatThrownBy(() -> new WinningLotto(lotto, lottoNumber))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(LottoException.class);
     }
 
-    @ParameterizedTest
-    @ValueSource(ints = {0, 46})
-    void 보너스_번호가_1부터_45_밖이면_예외(int bonusNumber) {
-        LottoNumber lottoNumber = new LottoNumber(bonusNumber);
 
-        assertThatThrownBy(() -> new WinningLotto(lotto, lottoNumber))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
 
 }

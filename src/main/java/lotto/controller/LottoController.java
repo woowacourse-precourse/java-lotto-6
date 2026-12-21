@@ -1,11 +1,13 @@
 package lotto.controller;
 
-import lotto.domain.Lotto;
-import lotto.domain.LottoNumber;
+import lotto.domain.LottoResult;
+import lotto.domain.Rank;
+import lotto.domain.lotto.Lotto;
+import lotto.domain.lotto.LottoNumber;
 import lotto.domain.LottoNumbersGenerator;
-import lotto.domain.Lottos;
+import lotto.domain.lotto.Lottos;
 import lotto.domain.PurchaseAmount;
-import lotto.domain.WinningLotto;
+import lotto.domain.lotto.WinningLotto;
 import lotto.exception.handler.RetryHandler;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -23,6 +25,12 @@ public class LottoController {
         PurchaseAmount amount = handler.getOrRetry(this::ReadPurchaseAmount);
         Lottos lottos = IssueLottos(amount);
         WinningLotto winningLotto = getWinningLotto();
+        LottoResult lottoResult = getResult(lottos,winningLotto);
+    }
+
+    private LottoResult getResult(Lottos lottos, WinningLotto winningLotto) {
+        List<Rank> ranks = lottos.calculateResult(winningLotto);
+        return new LottoResult(ranks);
     }
 
     private WinningLotto getWinningLotto() {

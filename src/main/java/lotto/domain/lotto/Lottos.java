@@ -1,6 +1,7 @@
-package lotto.domain;
+package lotto.domain.lotto;
 
-import java.util.ArrayList;
+import lotto.domain.Rank;
+
 import java.util.List;
 
 public class Lottos {

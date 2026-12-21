@@ -4,6 +4,7 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoNumbersGenerator;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
+import lotto.domain.WinningLotto;
 import lotto.exception.handler.RetryHandler;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -20,6 +21,12 @@ public class LottoController {
     public void run() {
         PurchaseAmount amount = handler.getOrRetry(this::ReadPurchaseAmount);
         Lottos lottos = IssueLottos(amount);
+        WinningLotto winningLotto = getWinningLotto();
+    }
+
+    private WinningLotto getWinningLotto() {
+        Lotto lotto = handler.getOrRetry(() -> new Lotto(inputView.readWinningLotto()));
+        return new WinningLotto(lotto,1);
     }
 
     private Lottos IssueLottos(PurchaseAmount amount) {

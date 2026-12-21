@@ -1,5 +1,9 @@
 package lotto.domain;
 
+import lotto.exception.LottoErrorMessage;
+import lotto.exception.LottoException;
+
+import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
@@ -11,8 +15,19 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
+        validateDuplicate(numbers);
+        validateNumbersCount(numbers);
+    }
+
+    private void validateDuplicate(List<Integer> numbers) {
+        if(new HashSet<>(numbers).size() != numbers.size()){
+            throw new LottoException(LottoErrorMessage.INVALID_NUMBER_DUPLICATE);
+        }
+    }
+
+    private void validateNumbersCount(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException();
+            throw new LottoException(LottoErrorMessage.INVALID_NUMBER_COUNT);
         }
     }
 

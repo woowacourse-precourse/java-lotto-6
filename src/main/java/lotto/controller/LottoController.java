@@ -1,5 +1,7 @@
 package lotto.controller;
 
+import lotto.domain.Lotto;
+import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.exception.handler.RetryHandler;
 import lotto.view.InputView;
@@ -13,6 +15,13 @@ public class LottoController {
 
     public void run() {
         PurchaseAmount amount = handler.getOrRetry(this::ReadPurchaseAmount);
+        Lottos lottos = IssueLottos(amount);
+    }
+
+    private Lottos IssueLottos(PurchaseAmount amount) {
+        Lottos lottos = new Lottos(amount);
+        outputView.printLottos(lottos);
+        return lottos;
     }
 
     private PurchaseAmount ReadPurchaseAmount() {

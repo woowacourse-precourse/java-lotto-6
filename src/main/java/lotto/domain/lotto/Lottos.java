@@ -16,4 +16,9 @@ public class Lottos {
         return List.copyOf(lottos);
     }
 
+    public List<Rank> calculateResult(WinningLotto winningLotto) {
+        return lottos.stream()
+                .map(lotto -> Rank.of(lotto,winningLotto))
+                .toList();
+    }
 }

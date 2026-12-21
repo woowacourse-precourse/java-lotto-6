@@ -26,6 +26,7 @@ public class LottoController {
         Lottos lottos = IssueLottos(amount);
         WinningLotto winningLotto = getWinningLotto();
         LottoResult lottoResult = getResult(lottos,winningLotto);
+        outputView.printResult(lottoResult);
     }
 
     private LottoResult getResult(Lottos lottos, WinningLotto winningLotto) {

@@ -20,4 +20,12 @@ public class WinningLotto {
             throw new LottoException(LottoErrorMessage.INVALID_NUMBER_DUPLICATE);
         }
     }
+
+    public int matchCount(Lotto lotto) {
+        return this.lotto.matchCount(lotto);
+    }
+
+    public boolean matchBonus(Lotto lotto) {
+        return lotto.contains(bonusNumber);
+    }
 }

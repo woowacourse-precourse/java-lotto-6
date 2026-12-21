@@ -46,5 +46,17 @@ public class Lotto {
         return numbers.stream()
                 .anyMatch(bonusNumber::isSameNumber);
     }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public int matchCount(Lotto other) {
+        return (int) numbers.stream()
+                .filter(other::contains)
+                .count();
+    }
+
+
     // TODO: 추가 기능 구현
 }

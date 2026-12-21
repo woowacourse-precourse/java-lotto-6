@@ -1,5 +1,7 @@
 package lotto.view;
 
+import lotto.domain.LottoResult;
+import lotto.domain.Rank;
 import lotto.domain.lotto.Lotto;
 import lotto.exception.LottoException;
 import lotto.view.io.Printer;
@@ -35,5 +37,16 @@ public class OutputView {
                 .map(Object::toString)
                 .collect(Collectors.joining(", "));
 
+    }
+
+    public void printResult(LottoResult lottoResult) {
+        printer.printMessage(OutputMessage.PRINT_RESULT_MESSAGE);
+        for(Rank rank : lottoResult.getResults().keySet()){
+            printer.printMessageUsingFormat(
+                    OutputMessage.PRINT_RESULT_LOTTO.getMessage(),
+                    rank.getMatchCount(),
+                    rank.getPrize(),
+                    lottoResult.getResults().get(rank));
+        }
     }
 }

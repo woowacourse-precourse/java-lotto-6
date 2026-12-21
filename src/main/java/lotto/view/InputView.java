@@ -20,4 +20,9 @@ public class InputView {
         printer.printMessage(OutputMessage.READ_WINNING_LOTTO);
         return reader.getIntegers(DELIMITER);
     }
+
+    public int readBonusNumber() {
+        printer.printMessage(OutputMessage.READ_BONUS_NUMBER);
+        return reader.getInteger();
+    }
 }

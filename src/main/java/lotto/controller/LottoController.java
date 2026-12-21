@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.domain.LottoNumber;
 import lotto.domain.LottoNumbersGenerator;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
@@ -26,7 +27,10 @@ public class LottoController {
 
     private WinningLotto getWinningLotto() {
         Lotto lotto = handler.getOrRetry(() -> new Lotto(inputView.readWinningLotto()));
-        return new WinningLotto(lotto,1);
+        return handler.getOrRetry(() -> {
+            LottoNumber BonusNumber = new LottoNumber(inputView.readBonusNumber());
+            return new WinningLotto(lotto,BonusNumber);
+        });
     }
 
     private Lottos IssueLottos(PurchaseAmount amount) {

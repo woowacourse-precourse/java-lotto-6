@@ -4,7 +4,8 @@ public enum OutputMessage {
 
     READ_PURCHASE_AMOUNT("구입금액을 입력해 주세요."),
     PRINT_LOTTOS_COUNT("%d개를 구매했습니다."),
-    READ_WINNING_LOTTO("당첨 번호를 입력해 주세요.");
+    READ_WINNING_LOTTO("당첨 번호를 입력해 주세요."),
+    READ_BONUS_NUMBER("보너스 번호를 입력해 주세요.");
 
     private final String message;
 

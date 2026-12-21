@@ -35,5 +35,9 @@ public class Lotto {
         return numbers;
     }
 
+    public boolean contains(LottoNumber bonusNumber) {
+        return numbers.stream()
+                .anyMatch(bonusNumber::isSameNumber);
+    }
     // TODO: 추가 기능 구현
 }

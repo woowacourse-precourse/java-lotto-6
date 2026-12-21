@@ -7,7 +7,8 @@ public enum OutputMessage {
     READ_WINNING_LOTTO("당첨 번호를 입력해 주세요."),
     READ_BONUS_NUMBER("보너스 번호를 입력해 주세요."),
     PRINT_RESULT_MESSAGE("당첨 통계\n---\n"),
-    PRINT_RESULT_LOTTO("%d개 일치 (%,d) - %d개");
+    PRINT_RESULT_LOTTO("%d개 일치 (%,d원) - %d개"),
+    PRINT_PROFIT_RATE("총 수익률은 %,.1f%%입니다.\n");
 
     private final String message;
 

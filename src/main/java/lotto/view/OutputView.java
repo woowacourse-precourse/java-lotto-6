@@ -48,5 +48,13 @@ public class OutputView {
                     rank.getPrize(),
                     lottoResult.getResults().get(rank));
         }
+
+    }
+
+    public void printProfitRate(double profitRate) {
+        printer.printMessageUsingFormat(
+                OutputMessage.PRINT_PROFIT_RATE.getMessage(),
+                profitRate);
+
     }
 }

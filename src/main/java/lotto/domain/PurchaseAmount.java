@@ -24,4 +24,8 @@ public class PurchaseAmount {
     public int purchasableCount(){
         return amount/LOTTO_PRICE;
     }
+
+    public int getAmount() {
+        return amount;
+    }
 }

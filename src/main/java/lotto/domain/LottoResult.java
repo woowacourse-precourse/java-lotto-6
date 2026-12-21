@@ -7,6 +7,7 @@ import java.util.Map;
 
 public class LottoResult {
 
+    public static final double PERCENT = 100.0;
     private final Map<Rank, Integer> results = new EnumMap<>(Rank.class);
 
 
@@ -26,5 +27,13 @@ public class LottoResult {
 
     public Map<Rank, Integer> getResults() {
         return results;
+    }
+
+    public double getProfitRate(PurchaseAmount amount){
+        long totalPrize = results.entrySet().stream()
+                .mapToLong(entry -> (long) entry.getKey().getPrize()* entry.getValue())
+                .sum();
+
+        return (totalPrize*PERCENT)/amount.getAmount() ;
     }
 }

@@ -25,8 +25,8 @@ public class LottoResult {
         }
     }
 
-    public Map<Rank, Integer> getResults() {
-        return results;
+    public int countOf(Rank rank) {
+        return results.get(rank);
     }
 
     public double getProfitRate(PurchaseAmount amount){

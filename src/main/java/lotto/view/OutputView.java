@@ -42,7 +42,7 @@ public class OutputView {
     public void printResult(LottoResult lottoResult) {
         printer.printMessage(OutputMessage.PRINT_RESULT_MESSAGE);
 
-        for(Rank rank : lottoResult.getResults().keySet()){
+        for(Rank rank : Rank.winningRanks()){
             OutputMessage message = OutputMessage.PRINT_RESULT_LOTTO;
             if (rank.isBonusRequired()) {
                 message = OutputMessage.PRINT_RESULT_BONUS_LOTTO;
@@ -51,7 +51,7 @@ public class OutputView {
                     message.getMessage(),
                     rank.getMatchCount(),
                     rank.getPrize(),
-                    lottoResult.getResults().get(rank));
+                    lottoResult.countOf(rank));
         }
 
     }

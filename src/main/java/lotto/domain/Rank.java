@@ -4,6 +4,7 @@ import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.WinningLotto;
 
 import java.util.Arrays;
+import java.util.List;
 
 public enum Rank {
     NONE(0, 0),
@@ -44,5 +45,11 @@ public enum Rank {
 
     public boolean isBonusRequired() {
         return this == SECOND;
+    }
+
+    public static List<Rank> winningRanks() {
+        return Arrays.stream(values())
+                .filter(rank -> rank != NONE)
+                .toList();
     }
 }

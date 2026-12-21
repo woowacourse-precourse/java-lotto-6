@@ -1,11 +1,11 @@
 package lotto.view;
 
 import lotto.domain.Lotto;
-import lotto.domain.Lottos;
 import lotto.exception.LottoException;
 import lotto.view.io.Printer;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class OutputView {
     private final Printer printer = new Printer();
@@ -21,6 +21,19 @@ public class OutputView {
                 lottos.size()
         );
 
+        //리스트에서 하나씩 가져오기
+        //가져오고 나서 번호 하나싞 뽑기
+        //뽑고 묶어서 출력하기
+        lottos.stream()
+                .map(this::getLottoString)
+                .forEach(lottoString -> printer.printMessageUsingFormat("[%s]",lottoString));
+
+    }
+
+    private String getLottoString(Lotto lotto) {
+        return lotto.getNumbers().stream()
+                .map(Object::toString)
+                .collect(Collectors.joining(", "));
 
     }
 }
